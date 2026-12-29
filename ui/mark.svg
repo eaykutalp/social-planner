@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0.06" y1="0" x2="0.93" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#244b39"/><stop offset=".5" stop-color="#102d24"/><stop offset="1" stop-color="#0b241d"/></linearGradient>
+    <linearGradient id="lime" x1="0.1" y1="0" x2="0.95" y2="1"><stop stop-color="#e0ff82"/><stop offset=".5" stop-color="#b9f34b"/><stop offset="1" stop-color="#8cd32f"/></linearGradient>
+    <clipPath id="ribbon"><path d="M730 252H433C334 252 278 305 278 390C278 461 322 505 405 522L585 560C605 564 612 570 612 581C612 596 598 604 578 604H294V752H584C694 752 754 692 754 583C754 503 709 453 621 435L445 398C426 394 419 389 419 378C419 364 432 357 451 357H730Z"/></clipPath>
+  </defs>
+  <rect x="82" y="82" width="860" height="860" rx="192" fill="url(#bg)"/>
+  <rect x="84" y="84" width="856" height="856" rx="190" fill="none" stroke="#a7d2a4" stroke-opacity=".22" stroke-width="2"/>
+  <g clip-path="url(#ribbon)">
+    <rect x="270" y="245" width="490" height="515" fill="url(#lime)"/>
+    <path d="M278 390L419 378 754 487V583L612 581 278 472Z" fill="#599b22" fill-opacity=".23"/>
+  </g>
+</svg>

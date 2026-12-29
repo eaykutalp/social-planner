@@ -1,0 +1,57 @@
+const {chromium}=require('playwright');
+(async()=>{
+const browser=await chromium.launch({channel:'chrome',headless:true})
+try{
+const p=await browser.newPage({viewport:{width:1350,height:844}})
+p.setDefaultTimeout(5000);p.on('pageerror',e=>{process.exitCode=1;console.error(e)});p.on('console',e=>console.log(e.text().slice(0,250)))
+await p.addInitScript(()=>{window.webkit={messageHandlers:{planner:{postMessage:async ([k,...args])=>{if(k==='notify')window.queue=JSON.parse(args[0]);if(k==='create')return ['Test','null'];if(k==='save')window.saved=args[0];if(k==='export')window.pngs=args;return true}}}}})
+await p.goto('file://'+process.cwd()+'/Social%20Planner.app/Contents/Resources/index.html')
+await p.waitForSelector('.welcome',{timeout:3000})
+await p.evaluate(async()=>{await choose(true);createPost();addSlide(12);insert(7,0,300,400)})
+const box=await p.locator('.art').boundingBox()
+const move=async(x,y)=>p.mouse.move(box.x+x*box.width/1080,box.y+y*box.height/1350)
+await move(300,400);await p.mouse.down();await move(380,460);await move(541,675)
+await p.screenshot({path:'/tmp/guides.png'})
+await p.evaluate(()=>{
+ if(layer.find('.guide').length!==2)throw Error('Guides missing during drag')
+})
+await p.mouse.up()
+await p.evaluate(()=>{if(layer.find('.guide').length)throw Error('Stale guides')})
+await p.evaluate(()=>{insert(0,18);layersOpen=true;inspect()})
+const shot=async n=>p.screenshot({path:'/tmp/'+n+'.png'})
+await shot('panel')
+await p.click('.layerRow:first-child [title=Gizle]')
+await p.click('.layerRow:first-child [title=Kilitle]')
+await p.click('.layerRow:first-child [title="Adı değiştir"]')
+await p.fill('dialog input','Test');await p.click('dialog .primary')
+await p.locator('.layerRow').first().dragTo(p.locator('.layerRow').last())
+await p.evaluate(()=>{
+ const o=items()[0]
+ if(o.layerName!=='Test'||!o.locked||!o.hidden||layer.findOne('#'+o.id).visible())throw Error('Layer changes')
+ undo(-1)
+ if(items().at(-1).layerName!=='Test')throw Error('Undo order')
+})
+await p.evaluate(()=>{go(2);db.ideas=Array.from({length:15},(_,i)=>({name:'Bir teklif formu başvurusu reklam raporunda neden iki kez görünüyor? '+i,tag:'Google Ads'}));chooseStudioIdea()})
+await shot('ideas')
+await p.evaluate(()=>{dialog.close();details()})
+await shot('plan')
+await p.setViewportSize({width:720,height:610})
+await p.evaluate(()=>{
+ profile.channels=networks
+ details()
+ if(dialog.scrollWidth>dialog.clientWidth||[...dialog.querySelectorAll('.fullChecks span')].some(e=>e.scrollWidth>e.clientWidth))throw Error('Plan overflow')
+ dialog.close()
+ db.ideas[0].name='Çok uzun bir fikir başlığı '.repeat(9)
+ db.ideas[1].name='a'.repeat(155)
+ chooseStudioIdea()
+})
+await shot('longideas')
+await p.evaluate(()=>{
+ const list=$('.ideaOptions')
+ if(list.scrollWidth>list.clientWidth||dialog.getBoundingClientRect().bottom>innerHeight||list.scrollHeight===list.clientHeight)throw Error('Picker overflow')
+})
+await p.fill('.ideaQuery input','çok uzun')
+if(await p.locator('.ideaOptions button:visible').count()!==1)throw Error('Search')
+console.log('Drag, layers and dialogs OK')
+}finally{await browser.close()}
+})()

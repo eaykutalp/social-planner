@@ -1,0 +1,34 @@
+.proLaunch{margin-bottom:16px;color:var(--pine);background:#eff5ec}
+.actionGrid,.typeGrid,.checkGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:18px}
+.actionGrid button{justify-content:start;padding:15px 10px}
+.actionGrid svg{color:#42775b}
+dialog:has(.proEditor),dialog:has(#covers){width:min(900px,94vw)}
+.proEditor{display:grid;grid-template-columns:1fr 355px;gap:20px;margin-top:17px}
+.proEditor>div:first-child{display:grid;place-items:center;border-radius:14px;background:var(--soft);padding:20px}
+#livePreview{width:100%;height:100%;max-height:58vh;object-fit:contain}
+.proControls{max-height:65vh;overflow:auto;padding:0 9px 8px}
+.proControls .row label,dialog:has(#labView) label{flex:1;min-width:0}
+.typeGrid{margin:0 0 12px}
+.typeGrid button{border:1px solid var(--line);min-height:44px;white-space:normal;overflow-wrap:anywhere}
+.checkGrid label,.pageChecks label{background:var(--soft);border-radius:8px;margin:0;padding:7px;cursor:pointer}
+.proControls input[type=range]{padding:0}
+.globalRow>label:first-child{flex:0 0 114px}
+.globalRow>label:nth-child(2){flex:1}
+.globalRow{margin:5px 0}
+.globalRow label{margin:5px 0}
+.pageChecks{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+#labView>div{padding:22px;text-align:center;font:500 54px Helvetica Neue;letter-spacing:-3px;border-radius:14px;margin:10px 0}
+#tones{margin:12px 0;gap:4px}
+#tones button{flex:1;height:36px}
+#oldSample{min-width:29px;height:29px;border-radius:8px}
+#newColor{width:54px}
+#covers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+#covers button{flex-direction:column;padding:5px;border:1px solid var(--line)}
+#covers img{width:100%;border-radius:6px;max-height:29vh;object-fit:contain}
+dialog:has(#phone){width:415px}
+#phone{border:1px solid var(--line);border-radius:18px;margin-top:9px;padding:12px 0}
+#phone.night{background:#131516;color:white}
+#phone>.row,.igText{padding:0 12px}
+#igPage{width:100%;display:block;margin-top:10px;max-height:48vh;object-fit:contain;touch-action:pan-y;cursor:grab}
+.igText{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px;max-height:100px;overflow:auto}
+dialog:has(#covers) form,dialog:has(#componentName) .row,dialog>p{margin-block:12px}
